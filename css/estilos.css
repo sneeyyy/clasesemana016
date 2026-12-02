@@ -1,0 +1,81 @@
+/* Portafolio: fondo azul marino con bordes aqua */
+
+/* /------ COLORES: cambia aquí y se actualiza toda la web ------/ */
+:root, [data-bs-theme=dark] {
+    --marino: #0a1f44;        /* fondo principal */
+    --marino-oscuro: #06142e; /* navbar, redes y pie */
+    --caja: #0f2a5c;          /* cajas, tarjetas, formulario */
+    --aqua: #00e5ff;          /* bordes y detalles */
+    --aqua-glow: rgba(0, 229, 255, .45);
+    --bs-body-bg: #0a1f44;
+    --bs-body-bg-rgb: 10, 31, 68;
+    --bs-link-color: #00e5ff;
+    --bs-link-hover-color: #7df3ff;
+}
+body { background: linear-gradient(180deg, #0a1f44 0%, #08193a 100%) fixed; color: #e6f1ff; }
+.fondo-marino { background-color: var(--marino-oscuro) !important; }
+h1, h2, h3, h4, h5 { letter-spacing: .3px; }
+h2 { text-shadow: 0 0 14px var(--aqua-glow); }
+.text-info { color: var(--aqua) !important; }
+.text-secondary, .text-muted { color: #9db4d6 !important; }
+.contactos .bi, .contactos .text-primary, .contactos .text-success { color: var(--aqua) !important; }
+
+/* Borde aqua con brillo suave en cada caja */
+.card, .foto-perfil, .accordion-item, .form-control, .boton-gamer, .img-sobre, .mapa iframe {
+    border: 2px solid var(--aqua);
+    background: var(--caja);
+    box-shadow: 0 0 10px var(--aqua-glow);
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+.card, .accordion-item, .mapa iframe { border-radius: 14px; }
+.foto-perfil { width: 220px; height: 220px; object-fit: cover; border-radius: 50%; border-width: 4px; }
+.foto-perfil:hover { box-shadow: 0 0 22px var(--aqua); }
+.img-sobre { width: 100%; border-radius: 8px; }
+.form-control { color: #fff; border-radius: 8px; }
+.form-control:focus { background: var(--caja); color: #fff; border-color: var(--aqua); box-shadow: 0 0 16px var(--aqua); }
+.accordion-item { margin-bottom: 14px; overflow: hidden; }
+.accordion-button, .accordion-button:not(.collapsed), .accordion-body { background: var(--caja); color: #fff; box-shadow: none; }
+.accordion-button:focus { box-shadow: none; }
+.boton-gamer { display: inline-block; text-decoration: none; color: #fff; font-weight: 600; padding: .6rem 1.4rem; border-radius: 999px; cursor: pointer; background: transparent; }
+.boton-gamer:hover { color: #06142e; background: var(--aqua); box-shadow: 0 0 20px var(--aqua); transform: translateY(-2px); }
+
+/* Línea aqua en el navbar y el pie */
+.barra-gamer::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: var(--aqua); box-shadow: 0 0 12px var(--aqua); }
+footer.barra-gamer { position: relative; }
+footer.barra-gamer::after { bottom: auto; top: 0; }
+.nav-link { transition: color .2s ease; }
+.nav-link:hover, .nav-link.active { color: var(--aqua) !important; }
+.redes a:hover { color: var(--aqua) !important; }
+
+/* Galería de proyectos */
+.galeria-proyectos { width: 85%; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; }
+.card-proyecto { width: 31%; margin-bottom: 24px; overflow: hidden; }
+.img-galeria { width: 100%; height: 200px; object-fit: cover; cursor: pointer; }
+.pos-der { object-position: 75% 50%; }
+
+/* Galería de logos (fila de imágenes, clic para ampliar) */
+.galeria-logos { width: 80%; margin: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.galeria-logos .img-galeria { width: calc(25% - 12px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 12px;
+    border: 2px solid var(--aqua); background: var(--caja); box-shadow: 0 0 10px var(--aqua-glow); transition: box-shadow .25s ease, transform .25s ease; }
+.galeria-logos .img-galeria:hover { box-shadow: 0 0 22px var(--aqua); transform: translateY(-4px); }
+
+/* Ventana al ampliar (lightbox): fondo semitransparente, imagen centrada y X arriba a la derecha */
+.modelo { width: 100%; height: 100%; position: fixed; z-index: 1000000; background-color: rgba(6, 20, 46, 0.8); top: 0; left: 0; display: flex; flex-direction: row; justify-content: center; align-items: center; }
+.modelo .img-modelo { width: 450px; max-width: 90%; display: block; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+.modelo .cerrar { position: absolute; top: 0; right: 12px; margin: 0; font-family: serif; font-weight: bold; font-size: 40px; color: var(--aqua); cursor: pointer; line-height: 1; }
+
+@media only screen and (max-width: 980px) {
+    .galeria-proyectos { width: 92%; }
+    .card-proyecto { width: 48%; }
+    .galeria-logos { width: 92%; }
+    .galeria-logos .img-galeria { width: calc(33.33% - 11px); }
+}
+
+@media only screen and (max-width: 480px) {
+    .galeria-proyectos { width: 96%; }
+    .card-proyecto { width: 100%; }
+    .foto-perfil { width: 170px; height: 170px; }
+    .galeria-logos { width: 95%; }
+    .galeria-logos .img-galeria { width: calc(50% - 8px); }
+}
