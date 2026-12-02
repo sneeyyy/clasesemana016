@@ -4,9 +4,16 @@ $(function () {
     /* Formulario de contacto: simula el envío (sin PHP ni base de datos) */
     $("form").on("submit", function (e) {
         e.preventDefault();
-        /* /------ CAMBIAR: el mensaje que sale y la página a la que te lleva ------/ */
-        alert("Datos enviados correctamente");
-        window.location.href = "index.html";
+
+        // oculta toda la página y deja solo el fondo de color
+        document.documentElement.style.background = "#17171c";
+        document.body.style.visibility = "hidden";
+
+        // pausa para que el navegador pinte el fondo antes del alert
+        setTimeout(function () {
+            alert("Datos enviados correctamente");
+            window.location.href = "index.html";
+        }, 50);
     });
 
     /* Mostrar imagen de la galería */
